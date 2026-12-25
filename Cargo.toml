@@ -1,0 +1,14 @@
+[package]
+name = "sema"
+version = "0.1.0"
+edition = "2024"
+
+[features]
+default = []
+alloc = ["postcard/alloc", "serde/alloc"]
+defmt = ["dep:defmt"]
+
+[dependencies]
+defmt = { version = "1", optional = true }
+postcard = { version = "1", default-features = false }
+serde = { version = "1", default-features = false, features = ["derive"] }
